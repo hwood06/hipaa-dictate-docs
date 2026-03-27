@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIPAA Dictate - On-Device AI Clinical Documentation</title>
+    <meta name="description" content="HIPAA Dictate transforms voice dictation into structured clinical notes with ICD-10 codes, CPT levels, and gap detection. All processing stays on your iPhone. No PHI in the cloud.">
+    <meta name="keywords" content="HIPAA dictation, clinical documentation, AI medical scribe, ICD-10 coding, on-device transcription, medical dictation app, SOAP notes, occupational medicine documentation">
+    <link rel="canonical" href="https://hipaa-agents.com/dictate">
+    <meta property="og:title" content="HIPAA Dictate - Clinical Notes in Seconds">
+    <meta property="og:description" content="On-device AI dictation that turns 30 seconds of speech into a finished, coded clinical note. HIPAA compliant. $49/mo.">
+    <meta property="og:url" content="https://hipaa-agents.com/dictate">
+    <meta property="og:type" content="website">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            line-height: 1.7;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+        header {
+            border-bottom: 1px solid #21262d;
+            padding: 24px 0;
+        }
+        .logo { color: #00f5d4; font-weight: 700; font-size: 20px; text-decoration: none; }
+        .logo span { color: #e6edf3; font-weight: 400; }
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        h1 .accent { color: #00f5d4; }
+        .subtitle {
+            font-size: 20px;
+            color: #8b949e;
+            max-width: 640px;
+            margin: 0 auto 40px;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: #00f5d4;
+            color: #0d1117;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: opacity 0.2s;
+        }
+        .cta-btn:hover { opacity: 0.9; }
+        .pricing-note {
+            margin-top: 16px;
+            color: #8b949e;
+            font-size: 14px;
+        }
+        section {
+            padding: 60px 0;
+            border-top: 1px solid #21262d;
+        }
+        h2 {
+            font-size: 32px;
+            margin-bottom: 24px;
+            font-weight: 700;
+        }
+        h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #00f5d4;
+            font-weight: 600;
+        }
+        p { margin-bottom: 16px; color: #c9d1d9; }
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 32px;
+        }
+        .feature-card {
+            background: #161b22;
+            border: 1px solid #21262d;
+            border-radius: 12px;
+            padding: 28px;
+        }
+        .feature-card h3 { margin-bottom: 8px; }
+        .feature-card p { color: #8b949e; font-size: 15px; margin-bottom: 0; }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 24px;
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid #21262d;
+        }
+        .comparison-table th {
+            color: #8b949e;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .comparison-table td { font-size: 15px; }
+        .highlight { color: #00f5d4; font-weight: 600; }
+        .dim { color: #8b949e; }
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+        .step {
+            background: #161b22;
+            border: 1px solid #21262d;
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+        }
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #00f5d4;
+            color: #0d1117;
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: 800;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+        .step h3 { color: #e6edf3; }
+        .step p { color: #8b949e; font-size: 14px; margin-bottom: 0; }
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .compliance-item {
+            background: #161b22;
+            border: 1px solid #21262d;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .compliance-item h3 { font-size: 16px; margin-bottom: 4px; }
+        .compliance-item p { font-size: 14px; color: #8b949e; margin-bottom: 0; }
+        .specialties {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .specialty-tag {
+            background: #161b22;
+            border: 1px solid #21262d;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #c9d1d9;
+        }
+        footer {
+            border-top: 1px solid #21262d;
+            padding: 40px 0;
+            text-align: center;
+            color: #8b949e;
+            font-size: 14px;
+        }
+        footer a { color: #00f5d4; text-decoration: none; }
+        @media (max-width: 640px) {
+            h1 { font-size: 32px; }
+            .features-grid, .workflow-steps, .compliance-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="https://hipaa-agents.com/dictate" class="logo">HIPAA<span>.DICTATE</span></a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Clinical Notes in <span class="accent">Seconds</span></h1>
+            <p class="subtitle">On-device AI dictation that transforms 30 seconds of speech into a structured, coded clinical note. No PHI ever leaves your iPhone.</p>
+            <a href="https://hipaa-agents.com/dictate" class="cta-btn">Try Free for 7 Days</a>
+            <p class="pricing-note">$49/month after trial. No contracts. Cancel anytime.</p>
+        </div>
+    </div>
+
+    <section>
+        <div class="container">
+            <h2>How It Works</h2>
+            <p>HIPAA Dictate replaces the documentation step entirely. Speak naturally about the patient encounter and the AI handles structuring, coding, and quality checking the note before it reaches your EHR.</p>
+            <div class="workflow-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Dictate</h3>
+                    <p>Tap the mic and speak naturally for 30 seconds. Describe the encounter the way you would brief a colleague. No formatting commands needed.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Process</h3>
+                    <p>On-device Whisper transcription captures your words. The AI intelligence layer structures the note, surfaces ICD-10 and CPT codes, and flags documentation gaps.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Review and Paste</h3>
+                    <p>Review the finished note, check the gap detection alerts, and copy directly into any EHR. The note is complete before you leave the room.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>On-Device Processing</h3>
+                    <p>Audio transcription runs locally on your iPhone using Whisper. Patient data never touches the internet. Zero PHI in the cloud.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>AI-Structured Notes</h3>
+                    <p>Raw dictation becomes a formatted clinical note with HPI, Physical Exam, Assessment, Plan, and Work Status sections populated automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>ICD-10 and CPT Coding</h3>
+                    <p>Diagnosis codes and CPT evaluation levels are surfaced from the clinical content. Review and confirm before pasting into your EHR.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Gap Detection</h3>
+                    <p>The AI identifies missing documentation elements like undocumented ROM, absent associated symptoms, or incomplete work restrictions before you finalize.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>29 Visit Templates</h3>
+                    <p>Pre-built templates across 9 specialties including Work Comp Initial, DOT Physical, Primary Care Follow-Up, Cardiology Consult, and more.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Works With Any EHR</h3>
+                    <p>No integration required. Copy the finished note and paste it directly into Epic, Cerner, Practice Fusion, AthenaHealth, or any other system.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Cost Comparison</h2>
+            <p>HIPAA Dictate delivers more functionality at a fraction of the cost of legacy dictation tools and AI scribing platforms.</p>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Dragon Medical One</th>
+                        <th>AI Scribing Tools</th>
+                        <th class="highlight">HIPAA Dictate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Monthly Cost</td>
+                        <td>$89/mo</td>
+                        <td>$79-139/mo</td>
+                        <td class="highlight">$49/mo</td>
+                    </tr>
+                    <tr>
+                        <td>Hardware</td>
+                        <td>$400+ microphone</td>
+                        <td>None</td>
+                        <td class="highlight">Your iPhone</td>
+                    </tr>
+                    <tr>
+                        <td>Onboarding</td>
+                        <td>$525</td>
+                        <td>Varies</td>
+                        <td class="highlight">None</td>
+                    </tr>
+                    <tr>
+                        <td>Output</td>
+                        <td class="dim">Raw transcript</td>
+                        <td>Structured note</td>
+                        <td class="highlight">Structured note + codes + gap detection</td>
+                    </tr>
+                    <tr>
+                        <td>Data Privacy</td>
+                        <td class="dim">Cloud processing</td>
+                        <td class="dim">Cloud processing</td>
+                        <td class="highlight">On-device. Zero PHI in cloud.</td>
+                    </tr>
+                    <tr>
+                        <td>Contract</td>
+                        <td class="dim">Annual</td>
+                        <td>Varies</td>
+                        <td class="highlight">None. Cancel anytime.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Supported Specialties</h2>
+            <p>29 visit type templates across 9 specialties, each structured for the specific documentation requirements of that encounter type.</p>
+            <div class="specialties">
+                <span class="specialty-tag">Occupational Medicine</span>
+                <span class="specialty-tag">Primary Care</span>
+                <span class="specialty-tag">Orthopedics</span>
+                <span class="specialty-tag">Cardiology</span>
+                <span class="specialty-tag">Pulmonology</span>
+                <span class="specialty-tag">Neurology</span>
+                <span class="specialty-tag">Gastroenterology</span>
+                <span class="specialty-tag">Urgent Care</span>
+                <span class="specialty-tag">Internal Medicine</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>HIPAA Compliance</h2>
+            <p>HIPAA Dictate was built from the ground up for healthcare data security. Compliance is not an add-on. It is the architecture.</p>
+            <div class="compliance-grid">
+                <div class="compliance-item">
+                    <h3>On-Device Transcription</h3>
+                    <p>Audio is processed locally using Whisper. No recordings are uploaded, stored, or transmitted to external servers.</p>
+                </div>
+                <div class="compliance-item">
+                    <h3>Signed BAA</h3>
+                    <p>Business Associate Agreement included with every subscription. Required for HIPAA compliance in covered entity workflows.</p>
+                </div>
+                <div class="compliance-item">
+                    <h3>TLS 1.3 Encryption</h3>
+                    <p>All data in transit is encrypted with TLS 1.3. Data at rest is encrypted on-device using iOS hardware encryption.</p>
+                </div>
+                <div class="compliance-item">
+                    <h3>7-Year Audit Log</h3>
+                    <p>CloudWatch audit logging provides a complete access and activity trail meeting HIPAA retention requirements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container" style="text-align: center;">
+            <h2>Get Started Today</h2>
+            <p class="subtitle">Try HIPAA Dictate free for 7 days. No credit card required for trial. $49/month after.</p>
+            <a href="https://hipaa-agents.com/dictate" class="cta-btn">Download HIPAA Dictate</a>
+            <p class="pricing-note">Available on iPhone. App Store download.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>HIPAA Dictate is a product of <a href="https://hipaa-agents.com">HIPAA Agents</a>.</p>
+            <p style="margin-top: 8px;">For questions, contact support at hipaa-agents.com.</p>
+        </div>
+    </footer>
+</body>
+</html>
